@@ -1,0 +1,31 @@
+services:
+  blocky:
+    image: spx01/blocky
+    container_name: blocky
+    restart: unless-stopped
+    ports:
+      - "53:53/udp"
+      - "53:53/tcp"
+      - "4000:4000"
+    volumes:
+      - ./config.yml:/app/config.yml
+      - ./logs:/logs
+      - ./regex-blocklist.txt:/regex-blocklist.txt
+    environment:
+      - TZ=Pacific/Auckland
+
+  blocky-ui:
+    image: ghcr.io/gabeduartem/blocky-ui:latest
+    container_name: blocky-ui
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - blocky
+    volumes:
+      - ./logs:/logs
+    environment:
+      - BLOCKY_API_URL=http://blocky:4000
+      - QUERY_LOG_TYPE=csv
+      - QUERY_LOG_TARGET=/logs/
+      - TZ=Pacific/Auckland

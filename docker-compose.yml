@@ -1,0 +1,77 @@
+services:
+  # --- DNS SERVER ---
+  blocky:
+    image: spx01/blocky
+    container_name: blocky
+    restart: unless-stopped
+    ports:
+      - "53:53/udp"
+      - "53:53/tcp"
+      - "4000:4000"
+    volumes:
+      - ./config.yml:/app/config.yml
+      - ./logs:/logs
+      - ./regex-blocklist.txt:/regex-blocklist.txt
+      - ./lists:/app/lists
+    environment:
+      - TZ=Pacific/Auckland
+
+  # --- DASHBOARD (Basic) ---
+  blocky-ui:
+    image: ghcr.io/gabeduartem/blocky-ui:latest
+    container_name: blocky-ui
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - blocky
+    volumes:
+      - ./logs:/logs
+    environment:
+      - BLOCKY_API_URL=http://blocky:4000
+      - QUERY_LOG_TYPE=csv
+      - QUERY_LOG_TARGET=/logs/
+      - TZ=Pacific/Auckland
+
+  # --- METRICS COLLECTOR ---
+  prometheus:
+    image: prom/prometheus
+    container_name: prometheus
+    restart: unless-stopped
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=15d'
+    ports:
+      - "9090:9090"
+
+  # --- HARDWARE SENSOR (NEW) ---
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: node-exporter
+    restart: unless-stopped
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    command: 
+      - '--path.procfs=/host/proc' 
+      - '--path.sysfs=/host/sys'
+      - '--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc|rootfs/var/lib/docker/containers|rootfs/var/lib/docker/overlay2|rootfs/run/docker/netns|rootfs/var/lib/docker/aufs)(38347|/)'
+
+  # --- VISUALIZER ---
+  grafana:
+    image: grafana/grafana
+    container_name: grafana
+    restart: unless-stopped
+    ports:
+      - "3100:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+
+volumes:
+  prometheus_data:
+  grafana_data:

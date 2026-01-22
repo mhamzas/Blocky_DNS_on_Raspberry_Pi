@@ -1,0 +1,7 @@
+# --- Social Media Distractions ---
+#tiktok.com
+#vm.tiktok.com
+#m.tiktok.com
+
+# --- Known Annoyances ---
+# (Add specific domains here as you find them)

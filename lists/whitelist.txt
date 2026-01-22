@@ -1,0 +1,14 @@
+# --- Google Services (Shopping & Ads) ---
+googleadservices.com
+www.googleadservices.com
+click.google-analytics.com
+googletagservices.com
+
+# --- Email Tracking (Fixes broken links in receipts/newsletters) ---
+klclick1.com
+ctrk.klclick1.com
+click.amazon.com
+s.click.aliexpress.com
+
+# --- Common NZ/Retail Fixes ---
+# (Add specific NZ retailers here if their email links break later)

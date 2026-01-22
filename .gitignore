@@ -1,0 +1,12 @@
+# --- Ignore Data & Logs ---
+logs/
+prometheus-data/
+grafana-data/
+
+# --- Ignore Backups & System Files ---
+*.tar.gz
+.DS_Store
+.env
+
+# --- Keep the lists folder, but ignore temp files inside ---
+#lists/*.tmp
