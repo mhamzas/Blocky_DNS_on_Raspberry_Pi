@@ -5,7 +5,7 @@
 
 # --- CONFIGURATION ---
 LIST_DIR="$HOME/blocky-dns/lists"
-API_URL="http://localhost:4000/api/blocking/refresh"
+API_URL="http://localhost:4000/api/lists/refresh"
 
 # Colors
 GREEN='\033[0;32m'
@@ -124,9 +124,9 @@ if ! grep -Fxq "$DOMAIN" "$TARGET_FILE" 2>/dev/null; then
     fi
     
     echo "🔄 Adding $DOMAIN to $TYPE list..."
-    RESPONSE_CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$API_URL")
+    RESPONSE_CODE=$(curl -s -f /dev/null -w "%{http_code}" -X POST "$API_URL")
     
-    if [ "$RESPONSE_CODE" -eq 200 ] || [ "$RESPONSE_CODE" -eq 204 ]; then
+    if [ "$RESPONSE_CODE" -eq 0 ] || [ "$RESPONSE_CODE" -eq 52 ]; then
         echo -e "${GREEN}✅ Success! $DOMAIN has been $ACTION_NAME.${NC}"
     else
         echo -e "${RED}❌ Saved to file, but API refresh failed (HTTP $RESPONSE_CODE).${NC}"

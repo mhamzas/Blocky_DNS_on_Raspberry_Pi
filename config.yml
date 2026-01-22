@@ -39,7 +39,7 @@ blocking:
       timeout: 60s # Give it more time to download
       attempts: 5  # Retry if it fails
   allowlists:
-    google-services:
+    ads:
       - https://raw.githubusercontent.com/anudeepND/whitelist/master/domains/whitelist.txt
       - /app/lists/whitelist.txt
   denylists:
